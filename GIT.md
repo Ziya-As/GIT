@@ -786,7 +786,7 @@ The `git stash` command takes your uncommitted changes (both staged and unstaged
 
 You can reapply previously stashed changes with `git stash pop`. Popping your stash removes the changes from your stash and reapplies them to your working copy.
 
-Note that by default Git won't stash changes made to untracked or ignored files. Adding the `-u` flag (or `--include-untracked`) tells `git stash` to also stash your untracked files. If you inclue `-a` flag (or `--all`), `git stash` will consider both untracked and ignored files.
+Note that by default Git won't stash changes made to untracked or ignored files. Adding the `-u` flag (or `--include-untracked`) tells `git stash` to also stash your untracked files. If you include `-a` flag (or `--all`), `git stash` will consider both untracked and ignored files.
 
 You aren't limited to a single stash. You can run `git stash` several times to create multiple stashes, and then use `git stash list` to view them. By default, stashes are identified simply as a "WIP" – work in progress – on top of the branch and commit that you created the stash from. After a while it can be difficult to remember what each stash contains. To provide a bit more context, it's good practice to annotate your stashes with a description, using `git stash save "message"`.
 
