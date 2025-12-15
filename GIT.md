@@ -87,7 +87,7 @@
   - [Aliases](#aliases)
   - [Getting help about git commands](#getting-help-about-git-commands)
 
-<hr>
+---
 
 ## Some Useful Links
 
@@ -97,7 +97,7 @@
 - https://link.springer.com/book/10.1007/978-1-4842-6270-2
 - https://www.atlassian.com/git/glossary#terminology
 
-<hr>
+---
 
 ## Basics of GIT
 
@@ -261,6 +261,8 @@ cat ../file-tree.txt | git mktree
 
 The output of the command will be the hash of the tree object created using the data from the **new-file.txt** file in the parent directory outside of a git repository.
 
+---
+
 ## Working with the working directory and staging area
 
 ### `git add`
@@ -288,6 +290,8 @@ The `git ls-files` command outputs a simple list of file names and paths that ar
 ### `git checkout-index -a`
 
 To take files from the staging area, and put them back into the working directory, we can use `git checkout-index -a`.
+
+---
 
 ## Working with commits
 
@@ -350,6 +354,8 @@ Here are some example of setting `core.editor`:
 - `git config --global core.editor "code --wait"`
 - `git config --global core.editor "'C:/Program Files/Notepad++/notepad++.exe' -multiInst"`
 
+---
+
 ## Checking the current state in Git
 
 ### `git status`
@@ -357,6 +363,8 @@ Here are some example of setting `core.editor`:
 `git status` - shows the current state of a GIT repository.
 
 Git also has a `short` status flag so you can see your changes in a more compact way. If you run `git status -s` or `git status --short` you get a far more simplified output from the command
+
+---
 
 ## Checking the history of a git repository
 
@@ -441,6 +449,8 @@ git blame -C README.md
 ### `git bisect`
 
 `git bisect` helps to find where in our history, we introduced a bug to our code. We run `git bisect start`, first. Then, we need to tell Git which of our commits is bad by running `git bisect bad <commit_hash>`. If we run `git bisect bad`, then HEAD is assumed to be bad. After telling which commit is bad, we need to tell git which commit is good by running `git bisect good <commit_hash>`. After telling which of our commits is bad and which is good, `git bisect` finds a commit in the middle of these 2 commits and checks it out. At this point, we can check our code and see if we have a problem at that point in our history. If the code is in a good state, we run `git bisect good` to tell Git that "this is not the point in the history of the repository where we have a bug". Then, Git continues to run `git bisect` and finds another commit between the commit which we stated to be bad, and the last commit where we ran `git bisect good`. This continues until we find which commit caused a bug. After finding which commit was problematic and what issue was introduced by that commit, we can run `git bisect rest` to end running the `git bisect`. We can now work on fixing the bug by inspecting that commit where the bug was introduced.
+
+---
 
 ## Working with branches
 
@@ -602,6 +612,8 @@ Passing the `-edit` option will cause git to prompt for a commit message before 
 git cherry-pick <hash> -edit
 ```
 
+---
+
 ## Remote git repositories
 
 Git is said to be a distributed version control system, and Git implements this distribution through the concept of remotes. Commonly, we work with a single remote in our repository, and by default, it has the name `origin`.
@@ -686,6 +698,8 @@ Also, `git remote prune` and `git fetch --prune` do the same thing: delete the r
 
 If you want to remove a remote for some reason — you’ve moved the server or are no longer using a particular mirror, or perhaps a contributor isn’t contributing anymore — you can either use `git remote remove <remote>` or `git remote rm <remote>`.
 
+---
+
 ## Tags
 
 The tag is the simplest reference in Git. It is simply a reference to a commit. A tag is never changing. That means that we at any time can go back to a commit through a name.
@@ -736,6 +750,8 @@ $ git push origin --delete <tagname>
 
 The other option of deleting tags in the remore repository is `git push <remote> :refs/tags/<tagname>`. For example, `git push origin :refs/tags/v1.4-lw`. The way to interpret this is to read it as the null value before the colon is being pushed to the remote tag name, effectively deleting it.
 
+---
+
 ## Undoing or redoing work in Git
 
 ### `git restore`
@@ -777,6 +793,8 @@ The `-d` flag tells `git clean` that you also want to remove any untracked direc
 By default git clean `-f` will operate on all the current directory untracked files. Additionally, we can use `git clean -f <path>` which will remove a specific file.
 
 `git clean` has an "interactive" mode that you can initiate by passing the `-i` flag.
+
+---
 
 ## Commands helpful for quick changes
 
@@ -833,6 +851,8 @@ Another thing to be aware of is that you can't checkout the same branch in more 
 
 The command used to remove the worktree is `git worktree remove ../new-worktree-folder`. If you have uncommitted changes in the linked working tree, git will block you from removing it. You can use `--force` to force the removal, if you're sure you want to lose the uncommitted changes.
 
+---
+
 ## Renaming things in GIT
 
 ### Renaming a repository
@@ -855,11 +875,15 @@ $ git rm README.md
 $ git add README
 ```
 
+---
+
 ## Removing files from a GIT repository
 
 To remove a file from a GIT repository, you have to remove it from your tracked files (more accurately, remove it from your staging area) and commit after the removal of the file. The `git rm <file>` command removes a file from the working directory and the staged area. After this command, you can commit the changes and the file will be removed from the git repository.
 
 If you want to remove a file only from the staging area, and make it untracked, use the `git rm --cached <file>` command.
+
+---
 
 ## .gitignore
 
@@ -912,9 +936,13 @@ Let's say you have committed a file named "file1.txt", and then added `*.txt` to
 
 GitHub maintains a fairly comprehensive list of good `.gitignore` file examples for dozens of projects and languages at https://github.com/github/gitignore if you want a starting point for your project.
 
+---
+
 ## .gitkeep
 
 Git by default ignores empty folders in a repository. If you try to push an empty folder, although it will exist in your local machine, nothing will go into your branch. If we want to override this behavior, we can create an empty **.gitkeep** file in that empty directory. This makes sure that the otherwise empty directory is pushed to the remote Git repository. Please be aware that this is not a GIT feature. It is just a common practice to name a file, which is created for the sake of pushing an empty folder to a remote git repository, as **.gitkeep**.
+
+---
 
 ## Forking
 
@@ -938,6 +966,8 @@ This will let you easily keep your local repository up-to-date as the official p
 ```bash
 git remote add upstream <user@link_to_the_original_remote_repo>
 ```
+
+---
 
 ## Submodules
 
@@ -977,6 +1007,8 @@ To delete a submodule
 - second, we get rid of the folder for the deleted submodule in the **modules** folder,
 - third, we delete the relevant parts from the **.git/config** file (usually, the config file has a part for a submodule with the link to a remote repository).
 
+---
+
 ## Subtrees
 
 Git sub­trees are an alter­na­tive to sub­mod­ules. Some devel­op­ers pre­fer them because it’s faster to clone a project and get the shared code. Sub­trees allow you to include anoth­er repos­i­to­ry as a sub­di­rec­to­ry in a project. Unlike Sub­mod­ules, Sub­trees don’t cre­ate con­fig­u­ra­tion files or require mul­ti­ple steps to ini­tial­ize and fetch the includ­ed repository’s contents.
@@ -990,6 +1022,8 @@ The above command adds the remote repository as a subtree, and when we run `git 
 To update the sub­tree repos­i­to­ry we need to run `git subtree pull --prefix <folder_for_subtree_repo> --squash <link_to_remote_repo> <branch_from_remote_repo>`.
 
 Unlike git submodules, when you make a commit in a subtree repository, that commit will appear in the history of the parent repository. To push new commits to a subtree, we need to run `git subtree push --prefix <folder_for_subtree_repo> <link_to_remote_repo> <branch_from_remote_repo>`.
+
+---
 
 ## Some more GIT commands
 
@@ -1010,6 +1044,8 @@ To recursively show the contents of a tree object (in other words, to also see t
 To see the sizes of blob object, we can use `-l` flag.
 
 To see the sizes of blob and tree objects, we use `-l` and `-r` together. For example, `git ls-tree -rl HEAD`.
+
+---
 
 ## Configurations
 
@@ -1074,6 +1110,8 @@ To set _main_ as the default branch name do:
 git config --global init.defaultBranch main
 ```
 
+---
+
 ## Aliases
 
 In Git, we can use aliases to construct shortcuts or extend Git’s functionality. We can either use commands that are native to Git or invoke external commands. There is no direct alias command, but we can use `git config` to set aliases. Note that this also means that we can have differently scoped aliases.
@@ -1127,6 +1165,8 @@ If we want to delete an alias, we can use `git config --local --edit` command to
 ```bash
 git config --local --unset alias.<some_alias>
 ```
+
+---
 
 ## Getting help about git commands
 
