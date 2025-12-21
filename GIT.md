@@ -887,7 +887,7 @@ If you want to remove a file only from the staging area, and make it untracked, 
 
 ## .gitignore
 
-Git comes with a solution that can help us avoid accidentally cluttering up our repositories. Git comes with a feature that allows us to put paths into a file called **.gitignore**, and files contained in here will be ignored when we stage items for committing.
+Git comes with a solution that can help us avoid accidentally cluttering up our repositories. Git comes with a feature that allows us to put paths into a file called **.gitignore**, and files contained in here will be ignored when we stage items for committing. The **.gitignore** file only prevents untracked files from being added to the repository - it doesn't stop tracking files that are already being tracked.
 
 A git ignore file contains a list of patterns that are applied from top to bottom. For example, this would ignore all the png files:
 
